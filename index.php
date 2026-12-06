@@ -1,20 +1,6 @@
 <?php
 require_once "conexion.php";
 
-$estado = $_GET["estado"] ?? "";
-$mensaje = "";
-
-if ($estado == "exito") {
-    $mensaje = "Estudiante registrado correctamente.";
-
-} elseif ($estado == "datos_invalidos") {
-    $mensaje = "Error: Verifica los datos ingresados.";
-
-} elseif ($estado == "error") {
-    $mensaje = "Ocurrio un error al registrar el estudiante.";
-
-}
-
 ?>
 <!DOCTYPE html>
 <head>
@@ -44,14 +30,6 @@ if ($estado == "exito") {
             <p class="formulario">
                 Completa los datos para registrar un nueve estudiante.
             </p>
-
-            <?php if ($mensaje != ""): ?>
-
-            <div class="mensaje <?php echo htmlspecialchars($estado); ?>">
-                <?php echo htmlspecialchars($mensaje); ?>
-            </div>
-
-            <?php endif; ?>
 
             <form action="guardar.php" method="POST">
                 <div class="grupo">

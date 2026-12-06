@@ -17,7 +17,7 @@
         $curso == "" ||
         $email == ""
     ) {
-        header("Location: index.php?estado=datos_invalidos");
+        header("Location: index.php");
 
         exit();
     }
@@ -28,7 +28,7 @@
         !preg_match($patron, $nombre) ||
         !preg_match($patron, $apellido)
     ){
-        header("Location: index.php?estado=datos_invalidos");
+        header("Location: index.php?");
 
         exit();
     }
@@ -39,13 +39,13 @@
         strlen($curso) > 100 ||
         strlen($email) > 150 
     ){
-        header("Location: index.php?estado=datos_invalidos");
+        header("Location: index.php");
 
         exit();
     }
 
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        header("Location: index.php?estado=datos_invalidos");
+        header("Location: index.php");
 
         exit();
     }
@@ -65,7 +65,7 @@
             ":email" => $email
         ]); 
 
-        header("Location: index.php?estado=exito");
+        header("Location: index.php");
 
         exit();
 
@@ -73,7 +73,7 @@
         catch (PDOExeception $erorr) {
             error_log($error->getMessage());
 
-            header("Location: index.php?estado=error");
+            header("Location: index.php");
 
             exit();
 
